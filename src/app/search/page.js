@@ -142,7 +142,7 @@ function VegIndicator({ isVeg, size = "sm" }) {
   const inner = size === "md" ? "w-2 h-2" : "w-1.5 h-1.5";
   return (
     <div
-      className={`${outer} border rounded-xs flex items-center justify-center flex-shrink-0 ${
+      className={`${outer} border rounded-xs flex items-center justify-center shrink-0 ${
         isVeg ? "border-green-600" : "border-red-600"
       }`}
       title={isVeg ? "Vegetarian" : "Non-Vegetarian"}
@@ -335,12 +335,12 @@ function SearchPageContent() {
       <Header />
 
       <main
-        className={`flex-grow max-w-[860px] w-full mx-auto px-4 pt-6 ${
+        className={`grow max-w-215 w-full mx-auto px-4 pt-6 ${
           totalItemsCount > 0 ? "pb-32" : "pb-20"
         }`}
       >
         {/* Sticky Search Bar */}
-        <div className="sticky top-[80px] bg-white/95 backdrop-blur-xs pt-2 pb-4 z-20 border-b border-gray-100">
+        <div className="sticky top-20 bg-white/95 backdrop-blur-xs pt-2 pb-4 z-20 border-b border-gray-100">
           <div className="relative flex items-center">
             <button
               type="button"
@@ -394,7 +394,7 @@ function SearchPageContent() {
                     onClick={() => setActiveTab(tab.id)}
                     className={`px-4 py-2 rounded-xl text-xs font-extrabold tracking-wide transition-all cursor-pointer ${
                       activeTab === tab.id
-                        ? "bg-[#282c3f] text-white shadow-xs"
+                        ? "bg-swiggy-charcoal text-white shadow-xs"
                         : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                     }`}
                   >
@@ -405,7 +405,7 @@ function SearchPageContent() {
 
               {/* Filter & Sort Pills */}
               <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                <div className="relative flex-shrink-0">
+                <div className="relative shrink-0">
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
@@ -592,7 +592,7 @@ function SearchPageContent() {
                         onClick={() => saveRecentSearch(searchQuery)}
                         className="flex items-center gap-4 p-3.5 rounded-2xl border border-gray-100 bg-white hover:border-orange-200 hover:shadow-md transition-all group cursor-pointer"
                       >
-                        <div className="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 bg-gray-100">
+                        <div className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100">
                           <img
                             src={restaurant.image}
                             alt={restaurant.name}
@@ -611,7 +611,7 @@ function SearchPageContent() {
                               {restaurant.name}
                             </h3>
                             {restaurant.isVeg && (
-                              <span className="text-[9px] font-black text-green-700 bg-green-50 border border-green-200 px-1.5 py-0.5 rounded-md flex-shrink-0">
+                              <span className="text-[9px] font-black text-green-700 bg-green-50 border border-green-200 px-1.5 py-0.5 rounded-md shrink-0">
                                 PURE VEG
                               </span>
                             )}
@@ -636,7 +636,7 @@ function SearchPageContent() {
                           </p>
                         </div>
 
-                        <ArrowRight className="w-4 h-4 text-gray-300 group-hover:text-[#fc8019] group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+                        <ArrowRight className="w-4 h-4 text-gray-300 group-hover:text-[#fc8019] group-hover:translate-x-0.5 transition-all shrink-0" />
                       </Link>
                     ))}
                   </div>
@@ -686,7 +686,7 @@ function SearchPageContent() {
                                 )}
                               </div>
                             </div>
-                            <ArrowRight className="w-4 h-4 text-gray-300 group-hover:text-[#fc8019] group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+                            <ArrowRight className="w-4 h-4 text-gray-300 group-hover:text-[#fc8019] group-hover:translate-x-0.5 transition-all shrink-0" />
                           </Link>
 
                           {/* Dish Body */}
@@ -725,23 +725,23 @@ function SearchPageContent() {
                             </div>
 
                             {/* Dish Image & Add Button */}
-                            <div className="relative flex-shrink-0 pb-3">
+                            <div className="relative shrink-0 pb-3">
                               {dish.image ? (
                                 <img
                                   src={dish.image}
                                   alt={dish.name}
-                                  className="w-[104px] h-[86px] object-cover rounded-xl shadow-xs bg-gray-50"
+                                  className="w-26 h-21.5 object-cover rounded-xl shadow-xs bg-gray-50"
                                   loading="lazy"
                                 />
                               ) : (
-                                <div className="w-[104px] h-[86px] bg-gray-50 border border-dashed border-gray-200 rounded-xl flex items-center justify-center text-[10px] text-gray-400 font-bold">
+                                <div className="w-26 h-21.5 bg-gray-50 border border-dashed border-gray-200 rounded-xl flex items-center justify-center text-[10px] text-gray-400 font-bold">
                                   No Image
                                 </div>
                               )}
 
                               <div className="absolute bottom-0 left-1/2 -translate-x-1/2 z-10">
                                 {qty > 0 ? (
-                                  <div className="flex items-center justify-between w-[86px] h-[30px] bg-white border border-[#fc8019] rounded-lg shadow-md font-bold text-[#fc8019] overflow-hidden text-xs">
+                                  <div className="flex items-center justify-between w-21.5 h-7.5 bg-white border border-[#fc8019] rounded-lg shadow-md font-bold text-[#fc8019] overflow-hidden text-xs">
                                     <button
                                       type="button"
                                       onClick={() => removeFromCart(dish.id)}
@@ -770,7 +770,7 @@ function SearchPageContent() {
                                       saveRecentSearch(searchQuery);
                                       addToCart(dish, dish.restaurant);
                                     }}
-                                    className="flex items-center justify-center w-[86px] h-[30px] bg-white border border-gray-200 text-green-600 font-extrabold rounded-lg shadow-md hover:shadow-lg transition-all text-xs tracking-wide uppercase active:scale-95 cursor-pointer hover:border-green-400"
+                                    className="flex items-center justify-center w-21.5 h-7.5 bg-white border border-gray-200 text-green-600 font-extrabold rounded-lg shadow-md hover:shadow-lg transition-all text-xs tracking-wide uppercase active:scale-95 cursor-pointer hover:border-green-400"
                                   >
                                     Add
                                   </button>
@@ -830,7 +830,7 @@ function SearchPageContent() {
 
       {/* Floating Bottom Cart Bar */}
       {totalItemsCount > 0 && (
-        <div className="fixed bottom-0 left-0 right-0 z-40 bg-green-600 text-white shadow-2xl p-4 flex items-center justify-between max-w-[860px] mx-auto sm:rounded-t-2xl">
+        <div className="fixed bottom-0 left-0 right-0 z-40 bg-green-600 text-white shadow-2xl p-4 flex items-center justify-between max-w-215 mx-auto sm:rounded-t-2xl">
           <div className="flex items-center gap-3">
             <div className="bg-green-700 p-2 rounded-xl">
               <ShoppingBag className="w-5 h-5 text-white" />
@@ -864,7 +864,7 @@ export default function SearchPage() {
       fallback={
         <div className="flex flex-col min-h-screen bg-white">
           <Header />
-          <main className="flex-grow max-w-[860px] w-full mx-auto px-4 py-8">
+          <main className="grow max-w-215 w-full mx-auto px-4 py-8">
             <div className="h-12 bg-gray-100 rounded-2xl animate-pulse" />
           </main>
           <Footer />
