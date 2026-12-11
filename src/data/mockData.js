@@ -578,5 +578,7 @@ export const cities = [
   "Pune",
   "Chennai",
   "Kolkata",
-  "Ahmedabad"
+  "Ahmedabad",
+  "Chandigarh",
+  "Dharamshala"
 ];

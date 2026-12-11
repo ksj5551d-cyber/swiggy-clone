@@ -55,10 +55,10 @@ export default function CategoryCarousel({ selectedCategory, onSelectCategory })
             <button
               key={category.id}
               onClick={() => onSelectCategory(isSelected ? null : category.name)}
-              className="flex flex-col items-center gap-2 flex-shrink-0 focus:outline-none cursor-pointer group"
+              className="flex flex-col items-center gap-2 shrink-0 focus:outline-none cursor-pointer group"
             >
               <div
-                className={`w-[100px] h-[100px] sm:w-[120px] sm:h-[120px] rounded-full overflow-hidden transition-all duration-300 ${
+                className={`w-52 h-25 sm:w-30 sm:h-30 rounded-full overflow-hidden transition-all duration-300 ${
                   isSelected 
                     ? "ring-4 ring-[#fc8019] scale-95" 
                     : "group-hover:scale-105"
